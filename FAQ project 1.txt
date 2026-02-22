@@ -1,0 +1,111 @@
+FAQ - Twitter US Airline Sentiment
+1. How should one approach the Twitter US Airline Sentiment project?
+
+Before starting the project, please read the problem statement carefully and go through the criteria and descriptions mentioned in the rubric.
+Once you understand the task, download and import the dataset into a Jupyter/Colab notebook to get started with the project.
+Start by adding your view and opinion along with the problem statement, the shape of the data, and the data description.
+Keep the structure and flow of the notebook as mentioned in the rubric.
+It is important to finish the notebook with a summary from the understanding of the application of various pre-processing, vectorization, and performance of the model on the dataset. Also, try to include a few business-related insights from the EDA.
+ 
+
+2. What does that mean by "Note: Each text pre-processing step should be mentioned in the notebook separately" of step 3 in the problem statement?
+
+You are expected to apply each pre-processing function on the required column one at a time & print the first few rows after applying each time.
+
+ 
+
+3. I keep getting the following error while installing spacy:
+
+ModuleNotFoundError: No module named 'spacy'
+How to fix this issue?
+
+Please try using the following code to install spacy:
+
+conda install -c conda-forge spacy
+or use the below code for installing spacy in Google Colab:
+
+!pip install spacy
+It is not mandatory to use spacy for performing the text pre-processing step of this project.
+
+ 
+
+4. I am trying to Install the contractions package but getting the error each time.
+
+Try the below code in the anaconda prompt:
+
+conda config --add channels conda-forge
+conda install pyahocorasick
+pip install contractions
+
+If the above installation doesn't work, you can apply the below function on the required column for de-contraction.
+
+ 
+
+import re
+def decontracted(phrase):
+# specific & general contracted words
+phrase = re.sub(r"won\'t", "will not", phrase)
+phrase = re.sub(r"can\'t", "can not", phrase)
+phrase = re.sub(r"n\'t", " not", phrase)
+phrase = re.sub(r"\'re", " are", phrase)
+phrase = re.sub(r"\'s", " is", phrase)
+phrase = re.sub(r"\'d", " would", phrase)
+phrase = re.sub(r"\'ll", " will", phrase)
+phrase = re.sub(r"\'t", " not", phrase)
+phrase = re.sub(r"\'ve", " have", phrase)
+phrase = re.sub(r"\'m", " am", phrase)
+return phrase
+
+ 
+
+5. Do we need to follow the exact sequence in pre-processing?
+
+You can follow any order for pre-processing, as long as you are able to perform the further steps of the project after pre-processing.
+
+ 
+
+6. Do I have to convert the sentiment column values to integers before training the model?
+
+It is not mandatory to encode the target column before training the model. However, for non-parametric classifiers like Decision Trees, Random Forests, etc, we do not need to encode the categorical columns since the classifier works on if-else conditions and takes no parameters. For parametric classifiers, we need to encode the categorical variables in order to train the data on those variables since these classifiers only take numerical features to train the model.
+
+ 
+
+7. Which classification algorithm should I use to fit the model for this project?
+
+You can apply any classification algorithm which has been covered in the course so far. 
+
+ 
+
+8. Can I perform any additional pre-processing steps apart from the ones that are mentioned in the list?
+
+You are expected to include all text pre-processing step that is asked in the project problem statement. Yes, you can also include additional pre-processing steps apart from the ones that are mentioned in the problem statement.
+
+ 
+
+9. I received the following error:'list' object has no attribute 'lower' after applying the Countvectorizer.
+
+You have to re-join the words into the text string after undergoing all the pre-processing steps including tokenization. Refer to the below code snippet to know how to join list elements into a text string.
+
+text_string=" ".join(list)
+ 
+
+10. Project Rubric did not mention Unsupervised Learning Methods such as VADER and TextBlob based sentiment analysis. Can we assume that VADER and TextBlob based work is not expected?
+
+Yes, you are not expected to apply the Unsupervised Learning Methods such as VADER and TextBlob for this project. There are no separate marks for it but we encourage exploring every approach/technique for this project along with the asked steps for this project.
+
+ 
+
+11. What does it mean by “Plot the distribution of all tweets among each airline & plot the distribution of sentiment across all the tweets.” of step 2a?
+
+The instruction requires you to plot the distribution of the count proportion of tweets for each airline and for different sentiment labels, respectively. In order to analyze the dataset better, it would be convenient to know the number of tweets every airline is receiving and how that number compares with the ones for other airlines. It is also important to know the count of tweets for every sentiment in order to determine the general opinions.
+
+Therefore, one simple plot to compare the number of tweets received by each airline and a plot to compare the number of tweets belonging to every sentiment label would suffice.
+
+ 
+
+12. What does it mean by “Plot the distribution of Sentiment of tweets for each airline & plot the distribution of all the negative reasons” of step 2b?
+
+The instruction requires you to plot the distribution of tweets in the various sentiment labels for all the airlines. This plot will enable every airline to know which sentiment is mostly shown towards them and how does it compare with the other sentiments. It also encourages the comparison between the different airlines.
+
+“ Plot the distribution of all the negative reasons” requires you to plot the negative reason along with its count. This plot will help you to know which reasons are responsible for the major negative tweets.
+

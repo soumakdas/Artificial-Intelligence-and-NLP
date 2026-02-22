@@ -1,0 +1,99 @@
+Description
+Dear Participant,
+
+Please refer to the file below for the Project. The problem statement, instructions, and all relevant details are mentioned in the file. Please go through it thoroughly before attempting the project.
+
+Problem Statement: Problem Statement_NLP.pdf
+
+Dataset:Tweets-1.csv
+
+FAQs: FAQs NLP.txt
+
+Jupyter Notebook: NLP_Learner_Notebook-2.ipynb
+
+ Best Practices for the Notebook : 
+
+The notebook should be well-documented, with inline comments explaining the functionality of code and markdown cells containing comments on the observations and insights.
+The notebook should be run from start to finish in a sequential manner before submission.
+It is preferable to remove all warnings and errors before submission.
+Submission Guidelines :
+
+The submission should be a well-commented Jupyter notebook [format - .html only]
+Any assignment found copied/plagiarized with other groups will not be graded and will be awarded zero marks.
+Please ensure timely submission as any submission post-deadline will not be accepted for evaluation
+Submission will not be evaluated if,
+it is submitted post-deadline, or,
+more than 2 files are submitted
+Regards
+
+Program Office
+
+Happy Learning!
+
+Rubric
+Criteria
+Defining the problem, Importing the libraries, loading and description of the data.
+- Problem statement
+- Import the library
+- Read the dataset
+- Check the shape of the data
+- Check the missing values
+Points
+3
+Criteria
+Exploratory data analysis
+- Plot the distribution of all tweets among each airline & plot the distribution of sentiment across all the tweets.
+- Plot the distribution of sentiment of tweets for
+each airline & plot the distribution of all the negative reasons.
+- Plot the word cloud graph of tweets for positive and negative sentiment separately.
+Points
+8
+Criteria
+Understand of Data Columns
+- Dropping of unnecessary column
+- Checking of shape of the data
+Points
+3
+Criteria
+Data Pre - Processing
+- Pre-process the text data for classification
+a. Html tag removal.
+b. Tokenization.
+c. Remove the numbers.
+d. Removal of Special Characters and Punctuations.
+e. Removal of stopwords
+f. Conversion to lowercase.
+g. Lemmatize or stemming.
+h. Join the words in the list to convert them back to text string in the data frame.
+- Print the first 5 rows of data after pre-processing.
+Points
+8
+Criteria
+Text Vectorization
+a. Use CountVectorizer.
+b. Use TfidfVectorizer.
+
+Apply count vectorizer, Tf-IDF vectorizer, on the required text column to make it suitable for fitting the model.
+Points
+8
+Criteria
+Model Building and Evaluation
+- Fit the model using vectorized column
+- Cross-validate the model performance
+- Evaluate the model using confusion matrix
+- Print the top 20 features and plot their word cloud using
+both types of vectorization.
+Points
+8
+Criteria
+Summary
+- Summary from the understanding of the application of Various Pre-processing , Vectorization and performance of the model on the dataset.
+Points
+4
+Criteria
+Overall Notebook
+Overall notebook should have:
+     a. Well commented code
+     b. Structure and flow
+Points
+8
